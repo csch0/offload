@@ -53,6 +53,7 @@ offload restore <symlink>       move the data back, remove the symlink
 offload list                    show offloaded folders and their status
 offload sync [-a] [<root>]      scan the root for folders linked from ~, update the list
                                 -a, --all: also show folders in the root without a link
+offload ui                      full-screen view: disk usage, offloaded folders, explorer to add more
 offload help                    show help
 
 -y, --yes                       answer yes to every question (use with care)
@@ -71,6 +72,40 @@ offload restore ~/.cache/openwhispr                # bring it back
 offload sync                                       # pick up links made by hand
 offload sync -a                                    # ... and show data without a link
 ```
+
+## Terminal UI
+
+`offload ui` shows everything on one screen, on macOS and Linux:
+
+```
+ offload  drive: /Volumes/DockSSD
+
+ Home   ███████████████████████░░░░░░░  177.7G of 228.3G used, 50.5G free
+ Drive  █████████░░░░░░░░░░░░░░░░░░░░░  560.5G of 1862.8G used, 1302.3G free
+
+ Offloaded
+   [ ] ok      ~/.cache/openwhispr -> /Volumes/DockSSD/.cache/openwhispr
+   [ ] missing ~/.ollama/models -> /Volumes/OtherSSD/.ollama/models
+
+ Folders in ~/.cache
+ > [x] uv/
+   [ ] whisper/
+
+ ↑/↓ pgup/pgdn move · → open folder · ← up · tab switch list
+ space select · enter move to drive / bring back · q quit
+```
+
+- The upper list shows the offloaded folders with their live status, the lower
+  one is an explorer for your home folder: `→` opens a folder, `←` goes up.
+- The cursor stays in one list and each list scrolls on its own; tab switches
+  between them.
+- Select rows with space and press enter: folders from the explorer move to
+  `$OFFLOAD_ROOT`, offloaded folders come back. Without a selection, enter acts
+  on the row under the cursor. The UI lists what it will do and asks first.
+- The explorer shows no sizes. To find out what is big, use a disk usage tool
+  such as `dua` or `ncdu` first.
+- The moves are the same copy, verify and link steps as `offload add` and
+  `offload restore`. A running move can't be cancelled, so keep the window open.
 
 ## How it works
 

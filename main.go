@@ -31,6 +31,7 @@ type CLI struct {
 	Restore RestoreCmd `cmd:"" help:"Move the data back and remove the symlink."`
 	List    ListCmd    `cmd:"" help:"Show offloaded folders and their status."`
 	Sync    SyncCmd    `cmd:"" help:"Scan the root for folders linked from ~ and update the list."`
+	UI      UICmd      `cmd:"" name:"ui" help:"Full-screen view: disk usage, offloaded folders and an explorer to add more."`
 }
 
 type AddCmd struct {
@@ -49,6 +50,9 @@ type SyncCmd struct {
 	Root string `arg:"" optional:"" help:"Root to scan (default: $OFFLOAD_ROOT)."`
 }
 
+type UICmd struct{}
+
+func (c *UICmd) Run() error      { return ui() }
 func (c *AddCmd) Run() error     { return offload(c.Folder, c.Root) }
 func (c *RestoreCmd) Run() error { return restore(c.Symlink) }
 func (c *ListCmd) Run() error    { return list() }
