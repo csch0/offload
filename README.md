@@ -6,6 +6,11 @@ behind, so apps keep finding them where they expect.
 Handy for big caches (ML models, package caches, …) that you'd rather keep on
 an external SSD than on your internal disk.
 
+Typical uses: free up disk space on a Mac or Linux machine with a small
+internal SSD by moving Ollama models, Hugging Face or Whisper caches, Xcode
+DerivedData, or npm/pip/Homebrew caches to an external drive – without
+reconfiguring any app.
+
 ```console
 $ offload add ~/.cache/openwhispr
 ~/.cache/openwhispr (4.2G) -> /Volumes/DockSSD/.cache/openwhispr
